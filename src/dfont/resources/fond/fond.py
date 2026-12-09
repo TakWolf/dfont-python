@@ -108,7 +108,7 @@ class FondResource(Resource):
 
         resource_table_offsets = stream.read_uint32_list(3)
         style_properties = FondStyleProperties.parse(stream)
-        international_info = tuple(stream.read_int16_list(2))
+        international_info = stream.read_int16(), stream.read_int16()
         version = stream.read_uint16()
 
         num_associations = stream.read_uint16() + 1
