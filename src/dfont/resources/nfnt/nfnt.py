@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from copy import copy, deepcopy
+from itertools import pairwise
 from typing import Any
 
 from dfont.error import DFontParseError, DFontValidationError
@@ -374,7 +375,7 @@ class NfntResource(Resource):
             raise DFontValidationError('NFNT width table must end with 0xFFFF')
 
         if (any(location < 0 or location > self.row_words * 16 for location in self.bitmap_locations) or
-                any(left > right for left, right in zip(self.bitmap_locations, self.bitmap_locations[1:]))):
+                any(left > right for left, right in pairwise(self.bitmap_locations))):
             raise DFontValidationError('invalid NFNT bitmap locations')
 
         if len(self.table_padding) % 2:
