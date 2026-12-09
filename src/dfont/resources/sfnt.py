@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from copy import copy, deepcopy
-from typing import Any
+from copy import copy
+from typing import Any, Self, cast
 
 from dfont.error import DFontParseError
 from dfont.resources.resource import Resource
@@ -21,20 +21,21 @@ class SfntResource(Resource):
             Complete embedded SFNT font, excluding the resource-length word.
     """
 
-    @staticmethod
+    @classmethod
     def parse(
+            cls,
             stream: Stream,
             data_length: int,
             tag: str,
             id: int,
             name: str | None,
             attributes: int = 0,
-    ) -> SfntResource:
+    ) -> Self:
         if tag != _TAG:
             raise DFontParseError(f'expected resource tag {_TAG!r}, got {tag!r}')
 
         data = stream.read(data_length)
-        return SfntResource(id, data, name, attributes)
+        return cls(id, data, name, attributes)
 
     data: bytes
 
@@ -48,15 +49,15 @@ class SfntResource(Resource):
         super().__init__(id, name, attributes)
         self.data = data
 
-    def __copy__(self) -> SfntResource:
-        return SfntResource(
+    def __copy__(self) -> Self:
+        return cast(type[Self], type(self))(
             self.id,
             self.data,
             self.name,
             self.attributes,
         )
 
-    def __deepcopy__(self, memo: dict[int, Any]) -> SfntResource:
+    def __deepcopy__(self, memo: dict[int, Any]) -> Self:
         return copy(self)
 
     def __eq__(self, other: object) -> bool:
@@ -71,9 +72,3 @@ class SfntResource(Resource):
 
     def dump(self, stream: Stream) -> int:
         return stream.write(self.data)
-
-    def copy(self) -> SfntResource:
-        return copy(self)
-
-    def deepcopy(self) -> SfntResource:
-        return deepcopy(self)

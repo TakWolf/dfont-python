@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from copy import copy, deepcopy
-from typing import Any
+from copy import copy
+from typing import Any, Self, cast
 
 from dfont.resources.resource import Resource
 from dfont.utils.stream import Stream
@@ -15,17 +15,18 @@ class RawResource(Resource):
             Complete payload, excluding the enclosing resource-length word.
     """
 
-    @staticmethod
+    @classmethod
     def parse(
+            cls,
             stream: Stream,
             data_length: int,
             tag: str,
             id: int,
             name: str | None,
             attributes: int = 0,
-    ) -> RawResource:
+    ) -> Self:
         data = stream.read(data_length)
-        return RawResource(tag, id, data, name, attributes)
+        return cls(tag, id, data, name, attributes)
 
     _tag: str
     data: bytes
@@ -42,8 +43,8 @@ class RawResource(Resource):
         self._tag = tag
         self.data = data
 
-    def __copy__(self) -> RawResource:
-        return RawResource(
+    def __copy__(self) -> Self:
+        return cast(type[Self], type(self))(
             self.tag,
             self.id,
             self.data,
@@ -51,7 +52,7 @@ class RawResource(Resource):
             self.attributes,
         )
 
-    def __deepcopy__(self, memo: dict[int, Any]) -> RawResource:
+    def __deepcopy__(self, memo: dict[int, Any]) -> Self:
         return copy(self)
 
     def __eq__(self, other: object) -> bool:
@@ -67,9 +68,3 @@ class RawResource(Resource):
 
     def dump(self, stream: Stream) -> int:
         return stream.write(self.data)
-
-    def copy(self) -> RawResource:
-        return copy(self)
-
-    def deepcopy(self) -> RawResource:
-        return deepcopy(self)

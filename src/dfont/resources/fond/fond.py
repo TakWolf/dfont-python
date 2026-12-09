@@ -1,7 +1,6 @@
 from __future__ import annotations
 
-from copy import copy, deepcopy
-from typing import Any
+from typing import Any, Self, cast
 
 from dfont.error import DFontParseError, DFontDumpError
 from dfont.resources.fond.association import FondAssociation
@@ -80,15 +79,16 @@ class FondResource(Resource):
             when absent.
     """
 
-    @staticmethod
+    @classmethod
     def parse(
+            cls,
             stream: Stream,
             data_length: int,
             tag: str,
             id: int,
             name: str | None,
             attributes: int = 0,
-    ) -> FondResource:
+    ) -> Self:
         if tag != _TAG:
             raise DFontParseError(f'expected resource tag {_TAG!r}, got {tag!r}')
 
@@ -133,7 +133,7 @@ class FondResource(Resource):
         kerning_table_offset = relative_table_offsets[1]
         style_mapping_table_offset = relative_table_offsets[2]
 
-        return FondResource(
+        return cls(
             id,
             flags,
             family_id,
@@ -212,8 +212,8 @@ class FondResource(Resource):
         self.kerning_table_offset = kerning_table_offset
         self.style_mapping_table_offset = style_mapping_table_offset
 
-    def __copy__(self) -> FondResource:
-        return FondResource(
+    def __copy__(self) -> Self:
+        return cast(type[Self], type(self))(
             self.id,
             self.flags,
             self.family_id,
@@ -235,8 +235,8 @@ class FondResource(Resource):
             self.attributes,
         )
 
-    def __deepcopy__(self, memo: dict[int, Any]) -> FondResource:
-        return FondResource(
+    def __deepcopy__(self, memo: dict[int, Any]) -> Self:
+        return cast(type[Self], type(self))(
             self.id,
             self.flags,
             self.family_id,
@@ -319,9 +319,3 @@ class FondResource(Resource):
 
         data_length = stream.tell() - data_start
         return data_length
-
-    def copy(self) -> FondResource:
-        return copy(self)
-
-    def deepcopy(self) -> FondResource:
-        return deepcopy(self)

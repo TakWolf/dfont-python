@@ -1,8 +1,7 @@
 from __future__ import annotations
 
-from copy import copy, deepcopy
 from itertools import pairwise
-from typing import Any
+from typing import Any, Self, cast
 
 from dfont.error import DFontParseError, DFontValidationError
 from dfont.resources.nfnt.font_type import NfntFontType
@@ -87,15 +86,16 @@ class NfntResource(Resource):
             Uninterpreted bytes after the known tables, including any trailing bytes in a stub.
     """
 
-    @staticmethod
+    @classmethod
     def parse(
+            cls,
             stream: Stream,
             data_length: int,
             tag: str,
             id: int,
             name: str | None,
             attributes: int = 0,
-    ) -> NfntResource:
+    ) -> Self:
         if tag != _TAG:
             raise DFontParseError(f'expected resource tag {_TAG!r}, got {tag!r}')
 
@@ -170,7 +170,7 @@ class NfntResource(Resource):
 
         extra_data = stream.read(data_length - (stream.tell() - data_start))
 
-        return NfntResource(
+        return cls(
             id,
             font_type,
             first_char,
@@ -265,8 +265,8 @@ class NfntResource(Resource):
         self.table_padding = table_padding
         self.extra_data = extra_data
 
-    def __copy__(self) -> NfntResource:
-        return NfntResource(
+    def __copy__(self) -> Self:
+        return cast(type[Self], type(self))(
             self.id,
             self.font_type,
             self.first_char,
@@ -292,8 +292,8 @@ class NfntResource(Resource):
             self.attributes,
         )
 
-    def __deepcopy__(self, memo: dict[int, Any]) -> NfntResource:
-        return NfntResource(
+    def __deepcopy__(self, memo: dict[int, Any]) -> Self:
+        return cast(type[Self], type(self))(
             self.id,
             self.font_type,
             self.first_char,
@@ -431,9 +431,3 @@ class NfntResource(Resource):
 
         data_length = stream.tell() - data_start
         return data_length
-
-    def copy(self) -> NfntResource:
-        return copy(self)
-
-    def deepcopy(self) -> NfntResource:
-        return deepcopy(self)
