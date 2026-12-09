@@ -181,6 +181,7 @@ class DFont:
             raise DFontDumpError('application_data must not exceed 128 bytes')
 
         stream = Stream(stream)
+        stream.seek(0)
 
         stream.write_nulls(4 * 4)  # Resource header, filled in after writing.
         stream.write_nulls(112)  # system_data
