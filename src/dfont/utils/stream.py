@@ -48,34 +48,34 @@ class Stream:
         return list(self.read(count))
 
     def read_int8(self) -> int:
-        return int.from_bytes(self.read(1), 'big', signed=True)
+        return int.from_bytes(self.read(1), signed=True)
 
     def read_int8_list(self, count: int) -> list[int]:
         return list(struct.unpack(f'{count}b', self.read(count)))
 
     def read_uint16(self) -> int:
-        return int.from_bytes(self.read(2), 'big', signed=False)
+        return int.from_bytes(self.read(2), signed=False)
 
     def read_uint16_list(self, count: int) -> list[int]:
         return list(struct.unpack(f'>{count}H', self.read(count * 2)))
 
     def read_int16(self) -> int:
-        return int.from_bytes(self.read(2), 'big', signed=True)
+        return int.from_bytes(self.read(2), signed=True)
 
     def read_int16_list(self, count: int) -> list[int]:
         return list(struct.unpack(f'>{count}h', self.read(count * 2)))
 
     def read_uint24(self) -> int:
-        return int.from_bytes(self.read(3), 'big', signed=False)
+        return int.from_bytes(self.read(3), signed=False)
 
     def read_uint32(self) -> int:
-        return int.from_bytes(self.read(4), 'big', signed=False)
+        return int.from_bytes(self.read(4), signed=False)
 
     def read_uint32_list(self, count: int) -> list[int]:
         return list(struct.unpack(f'>{count}I', self.read(count * 4)))
 
     def read_int32(self) -> int:
-        return int.from_bytes(self.read(4), 'big', signed=True)
+        return int.from_bytes(self.read(4), signed=True)
 
     def read_int32_list(self, count: int) -> list[int]:
         return list(struct.unpack(f'>{count}i', self.read(count * 4)))
@@ -102,40 +102,40 @@ class Stream:
         return offset
 
     def write_uint8(self, value: int) -> int:
-        return self.write(value.to_bytes(1, 'big', signed=False))
+        return self.write(value.to_bytes(1, signed=False))
 
     def write_uint8_list(self, values: Sequence[int]) -> int:
         return self.write(bytes(values))
 
     def write_int8(self, value: int) -> int:
-        return self.write(value.to_bytes(1, 'big', signed=True))
+        return self.write(value.to_bytes(1, signed=True))
 
     def write_int8_list(self, values: Sequence[int]) -> int:
         return self.write(struct.pack(f'{len(values)}b', *values))
 
     def write_uint16(self, value: int) -> int:
-        return self.write(value.to_bytes(2, 'big', signed=False))
+        return self.write(value.to_bytes(2, signed=False))
 
     def write_uint16_list(self, values: Sequence[int]) -> int:
         return self.write(struct.pack(f'>{len(values)}H', *values))
 
     def write_int16(self, value: int) -> int:
-        return self.write(value.to_bytes(2, 'big', signed=True))
+        return self.write(value.to_bytes(2, signed=True))
 
     def write_int16_list(self, values: Sequence[int]) -> int:
         return self.write(struct.pack(f'>{len(values)}h', *values))
 
     def write_uint24(self, value: int) -> int:
-        return self.write(value.to_bytes(3, 'big', signed=False))
+        return self.write(value.to_bytes(3, signed=False))
 
     def write_uint32(self, value: int) -> int:
-        return self.write(value.to_bytes(4, 'big', signed=False))
+        return self.write(value.to_bytes(4, signed=False))
 
     def write_uint32_list(self, values: Sequence[int]) -> int:
         return self.write(struct.pack(f'>{len(values)}I', *values))
 
     def write_int32(self, value: int) -> int:
-        return self.write(value.to_bytes(4, 'big', signed=True))
+        return self.write(value.to_bytes(4, signed=True))
 
     def write_int32_list(self, values: Sequence[int]) -> int:
         return self.write(struct.pack(f'>{len(values)}i', *values))
