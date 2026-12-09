@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Any
+from copy import copy, deepcopy
+from typing import Any, Self
 
 from dfont.utils.stream import Stream
 
@@ -21,16 +22,17 @@ class Resource(ABC):
             Unsigned 8-bit resource attributes from the reference entry.
     """
 
-    @staticmethod
+    @classmethod
     @abstractmethod
     def parse(
+            cls,
             stream: Stream,
             data_length: int,
             tag: str,
             id: int,
             name: str | None,
             attributes: int = 0,
-    ) -> Resource:
+    ) -> Self:
         raise NotImplementedError()
 
     id: int
@@ -48,11 +50,11 @@ class Resource(ABC):
         self.attributes = attributes
 
     @abstractmethod
-    def __copy__(self) -> Resource:
+    def __copy__(self) -> Self:
         raise NotImplementedError()
 
     @abstractmethod
-    def __deepcopy__(self, memo: dict[int, Any]) -> Resource:
+    def __deepcopy__(self, memo: dict[int, Any]) -> Self:
         raise NotImplementedError()
 
     @abstractmethod
@@ -72,10 +74,8 @@ class Resource(ABC):
     def dump(self, stream: Stream) -> int:
         raise NotImplementedError()
 
-    @abstractmethod
-    def copy(self) -> Resource:
-        raise NotImplementedError()
+    def copy(self) -> Self:
+        return copy(self)
 
-    @abstractmethod
-    def deepcopy(self) -> Resource:
-        raise NotImplementedError()
+    def deepcopy(self) -> Self:
+        return deepcopy(self)
