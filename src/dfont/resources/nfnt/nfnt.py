@@ -370,6 +370,9 @@ class NfntResource(Resource):
         if len(self.bitmap_locations) != num_table_entries or len(self.offset_widths) != num_table_entries:
             raise DFontValidationError('NFNT location and width counts do not match character range')
 
+        if self.offset_widths[-1] != 0xFFFF:
+            raise DFontValidationError('NFNT width table must end with 0xFFFF')
+
         if (any(location < 0 or location > self.row_words * 16 for location in self.bitmap_locations) or
                 any(left > right for left, right in zip(self.bitmap_locations, self.bitmap_locations[1:]))):
             raise DFontValidationError('invalid NFNT bitmap locations')
