@@ -76,7 +76,7 @@ def test_deepcopy() -> None:
     assert resource_1.style_properties is not resource_2.style_properties
     assert resource_1.associations is not resource_2.associations
 
-    for association_1, association_2 in zip(resource_1.associations, resource_2.associations):
+    for association_1, association_2 in zip(resource_1.associations, resource_2.associations, strict=True):
         assert association_1 is not association_2
 
 

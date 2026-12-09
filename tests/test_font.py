@@ -21,7 +21,7 @@ def test_deepcopy(assets_dir: Path) -> None:
     assert font_1 is not font_2
     assert font_1.resources is not font_2.resources
 
-    for resource_1, resource_2 in zip(font_1.resources, font_2.resources):
+    for resource_1, resource_2 in zip(font_1.resources, font_2.resources, strict=True):
         assert resource_1 is not resource_2
 
 
