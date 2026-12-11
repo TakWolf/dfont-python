@@ -3,7 +3,7 @@ import pytest
 from dfont import FondFontStyle
 
 
-def test_value_1() -> None:
+def test_create_default_font_style() -> None:
     font_style = FondFontStyle.create()
     assert font_style == FondFontStyle.DEFAULT
     assert font_style.plain
@@ -18,7 +18,7 @@ def test_value_1() -> None:
     assert font_style.font_depth == 1
 
 
-def test_value_2() -> None:
+def test_create_font_style_with_all_flags_and_color_depth() -> None:
     font_style = FondFontStyle.create(
         bold=True,
         italic=True,

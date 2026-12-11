@@ -3,7 +3,7 @@ import pytest
 from dfont import NfntFontType
 
 
-def test_value_1() -> None:
+def test_create_default_font_type() -> None:
     font_type = NfntFontType.create()
     assert font_type == NfntFontType.DEFAULT
     assert not font_type.has_image_height_table
@@ -17,7 +17,7 @@ def test_value_1() -> None:
     assert font_type.font_depth == 1
 
 
-def test_value_2() -> None:
+def test_create_font_type_with_all_flags_and_color_depth() -> None:
     font_type = NfntFontType.create(
         has_image_height_table=True,
         has_glyph_width_table=True,
