@@ -1,7 +1,7 @@
 from dfont import FondFlags
 
 
-def test_value_1() -> None:
+def test_create_default_flags() -> None:
     flags = FondFlags.create()
     assert flags == FondFlags.DEFAULT
     assert not flags.has_glyph_width_table
@@ -11,7 +11,7 @@ def test_value_1() -> None:
     assert not flags.fixed_width
 
 
-def test_value_2() -> None:
+def test_create_flags_with_all_options() -> None:
     flags = FondFlags.create(
         has_glyph_width_table=True,
         ignore_fract_enable=True,
